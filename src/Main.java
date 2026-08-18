@@ -31,158 +31,89 @@ public class Main {
 
         IAuthService authService = new IAuthServiceImpl();
 
-        System.out.println("=== CONNEXION ===");
-        System.out.print("Login : ");
-        String login = scanner.nextLine();
+        // Contrôle la boucle extérieure : reste "true" tant qu'on n'a pas choisi Quitter
+        boolean quitterProgramme = false;
 
-        System.out.print("Mot de passe : ");
-        String motDePasse = scanner.nextLine();
+        while (!quitterProgramme) {
 
-        Utilisateur utilisateur = authService.connexion(login, motDePasse);
+            System.out.println("=== CONNEXION ===");
+            System.out.print("Login : ");
+            String login = scanner.nextLine();
 
-        if (utilisateur != null) {
-            System.out.println("Connexion réussie ! Bienvenue " + utilisateur.getNomComplet());
+            System.out.print("Mot de passe : ");
+            String motDePasse = scanner.nextLine();
 
-            boolean continuer = true;
+            Utilisateur utilisateur = authService.connexion(login, motDePasse);
 
-            while (continuer) {
+            if (utilisateur != null) {
+                System.out.println("Connexion réussie ! Bienvenue " + utilisateur.getNomComplet());
 
-                System.out.println("\n===================================");
-                System.out.println("JEUX OLYMPIQUES DE LA JEUNESSE 2026");
-                System.out.println("===================================");
-                System.out.println("1. Gestion des utilisateurs");
-                System.out.println("2. Gestion des pays");
-                System.out.println("3. Gestion des disciplines");
-                System.out.println("4. Gestion des athlètes");
-                System.out.println("5. Gestion des compétitions");
-                System.out.println("6. Gestion des résultats");
-                System.out.println("7. Statistiques");
-                System.out.println("8. Déconnexion");
-                System.out.println("9. Quitter");
-                System.out.print("Votre choix : ");
+                // Contrôle la boucle intérieure (menu principal) : reste "true" tant qu'on ne se déconnecte pas
+                boolean deconnecte = false;
 
-                int choix = Integer.parseInt(scanner.nextLine());
+                while (!deconnecte) {
 
-                switch (choix) {
-                    case 1:
-                        // On vérifie que l'utilisateur connecté est bien un administrateur
-                        if (utilisateur.getRole().equals("ADMIN")) {
-                            menuUtilisateur();
-                        } else {
-                            System.out.println("Accès refusé : réservé à l'administrateur.");
-                        }
-                        break;
-                    case 2:
-                        menuPays(); // Gestion des pays
-                        break;
-                    case 3:
-                        menuDisciplines(); // Gestion des disciplines
-                        break;
-                    case 4:
-                        menuAthlete(); // Gestion des athlètes
-                        break;
-                    case 5:
-                        menuCompetition(); // Gestion des compétitions
-                        break;
-                    case 6:
-                        menuResultat(); // Gestion des résultats
-                        break;
-                    case 7:
-                        menuStatistique(); // Statistiques
-                        break;
-                    case 8:
-                        System.out.println("Déconnexion..."); // on fera un vrai retour au login plus tard si tu veux
-                        break;
-                    case 9:
-                        continuer = false;
-                        System.out.println("Fermeture du programme...");
-                        break;
-                    default:
-                        System.out.println("Cette option n'est pas encore disponible.");
-                        break;
+                    System.out.println("\n===================================");
+                    System.out.println("JEUX OLYMPIQUES DE LA JEUNESSE 2026");
+                    System.out.println("===================================");
+                    System.out.println("1. Gestion des utilisateurs");
+                    System.out.println("2. Gestion des pays");
+                    System.out.println("3. Gestion des disciplines");
+                    System.out.println("4. Gestion des athlètes");
+                    System.out.println("5. Gestion des compétitions");
+                    System.out.println("6. Gestion des résultats");
+                    System.out.println("7. Statistiques");
+                    System.out.println("8. Déconnexion");
+                    System.out.println("9. Quitter");
+                    System.out.print("Votre choix : ");
+
+                    int choix = Integer.parseInt(scanner.nextLine());
+
+                    switch (choix) {
+                        case 1:
+                            if (utilisateur.getRole().equals("ADMIN")) {
+                                menuUtilisateur();
+                            } else {
+                                System.out.println("Accès refusé : réservé à l'administrateur.");
+                            }
+                            break;
+                        case 2:
+                            menuPays();
+                            break;
+                        case 3:
+                            menuDisciplines();
+                            break;
+                        case 4:
+                            menuAthlete();
+                            break;
+                        case 5:
+                            menuCompetition();
+                            break;
+                        case 6:
+                            menuResultat();
+                            break;
+                        case 7:
+                            menuStatistique();
+                            break;
+                        case 8:
+                            // On sort du menu principal -> retour à l'écran de connexion
+                            deconnecte = true;
+                            System.out.println("Déconnexion...");
+                            break;
+                        case 9:
+                            // On arrête complètement le programme
+                            deconnecte = true;
+                            quitterProgramme = true;
+                            System.out.println("Fermeture du programme...");
+                            break;
+                        default:
+                            System.out.println("Cette option n'est pas encore disponible.");
+                            break;
+                    }
                 }
-            }
 
-        } else {
-            System.out.println("Login ou mot de passe incorrect.");
-        }
-    }
-
-
-    // SOUS-MENUS COMPLETS
-    static void menuPays() {
-
-        boolean continuer = true;
-
-        while (continuer) {
-
-            System.out.println("\n--- Gestion des pays ---");
-            System.out.println("1. Ajouter pays");
-            System.out.println("2. Modifier pays");
-            System.out.println("3. Supprimer pays");
-            System.out.println("4. Rechercher pays");
-            System.out.println("5. Liste des pays");
-            System.out.println("6. Retour");
-            System.out.print("Votre choix : ");
-
-            int choix = Integer.parseInt(scanner.nextLine());
-
-            switch (choix) {
-                case 1: // Ajouter
-                    System.out.print("Nom du pays : ");
-                    String nomPays = scanner.nextLine();
-                    System.out.print("Continent : ");
-                    String continent = scanner.nextLine();
-
-                    Pays nouveauPays = new Pays(nomPays, continent);
-                    paysDAO.ajouter(nouveauPays);
-                    break;
-
-                case 2: // Modifier
-                    System.out.print("Id du pays à modifier : ");
-                    int idAModifier = Integer.parseInt(scanner.nextLine());
-                    System.out.print("Nouveau nom : ");
-                    String nouveauNom = scanner.nextLine();
-                    System.out.print("Nouveau continent : ");
-                    String nouveauContinent = scanner.nextLine();
-
-                    Pays paysModifie = new Pays(idAModifier, nouveauNom, nouveauContinent);
-                    paysDAO.modifier(paysModifie);
-                    break;
-
-                case 3: // Supprimer
-                    System.out.print("Id du pays à supprimer : ");
-                    int idASupprimer = Integer.parseInt(scanner.nextLine());
-                    paysDAO.supprimer(idASupprimer);
-                    break;
-
-                case 4: // Rechercher
-                    System.out.print("Nom du pays à rechercher : ");
-                    String nomRecherche = scanner.nextLine();
-                    Pays resultat = paysDAO.rechercher(nomRecherche);
-
-                    if (resultat != null) {
-                        System.out.println("Trouvé : " + resultat.getIdPays() + " - " + resultat.getNomPays() + " - " + resultat.getContinent());
-                    } else {
-                        System.out.println("Aucun pays trouvé avec ce nom.");
-                    }
-                    break;
-
-                case 5: // Liste
-                    List<Pays> listePays = paysDAO.afficherTous();
-                    System.out.println("--- Liste des pays ---");
-                    for (Pays p : listePays) {
-                        System.out.println(p.getIdPays() + " - " + p.getNomPays() + " - " + p.getContinent());
-                    }
-                    break;
-
-                case 6: // Retour
-                    continuer = false;
-                    break;
-
-                default:
-                    System.out.println("Option invalide.");
-                    break;
+            } else {
+                System.out.println("Login ou mot de passe incorrect.");
             }
         }
     }
@@ -259,6 +190,84 @@ public class Main {
                     System.out.println("--- Liste des utilisateurs ---");
                     for (Utilisateur u : listeUtilisateurs) {
                         System.out.println(u.getIdUtilisateur() + " - " + u.getNomComplet() + " - " + u.getLogin() + " - " + u.getRole());
+                    }
+                    break;
+
+                case 6: // Retour
+                    continuer = false;
+                    break;
+
+                default:
+                    System.out.println("Option invalide.");
+                    break;
+            }
+        }
+    }
+
+    // Sous-menu complet pour la gestion des pays
+    static void menuPays() {
+
+        boolean continuer = true;
+
+        while (continuer) {
+
+            System.out.println("\n--- Gestion des pays ---");
+            System.out.println("1. Ajouter pays");
+            System.out.println("2. Modifier pays");
+            System.out.println("3. Supprimer pays");
+            System.out.println("4. Rechercher pays");
+            System.out.println("5. Liste des pays");
+            System.out.println("6. Retour");
+            System.out.print("Votre choix : ");
+
+            int choix = Integer.parseInt(scanner.nextLine());
+
+            switch (choix) {
+                case 1: // Ajouter
+                    System.out.print("Nom du pays : ");
+                    String nomPays = scanner.nextLine();
+                    System.out.print("Continent : ");
+                    String continent = scanner.nextLine();
+
+                    Pays nouveauPays = new Pays(nomPays, continent);
+                    paysDAO.ajouter(nouveauPays);
+                    break;
+
+                case 2: // Modifier
+                    System.out.print("Id du pays à modifier : ");
+                    int idAModifier = Integer.parseInt(scanner.nextLine());
+                    System.out.print("Nouveau nom : ");
+                    String nouveauNom = scanner.nextLine();
+                    System.out.print("Nouveau continent : ");
+                    String nouveauContinent = scanner.nextLine();
+
+                    Pays paysModifie = new Pays(idAModifier, nouveauNom, nouveauContinent);
+                    paysDAO.modifier(paysModifie);
+                    break;
+
+                case 3: // Supprimer
+                    System.out.print("Id du pays à supprimer : ");
+                    int idASupprimer = Integer.parseInt(scanner.nextLine());
+                    paysDAO.supprimer(idASupprimer);
+                    break;
+
+                case 4: // Rechercher
+                    System.out.print("Nom du pays à rechercher : ");
+                    String nomRecherche = scanner.nextLine();
+                    Pays resultat = paysDAO.rechercher(nomRecherche);
+
+                    if (resultat != null) {
+                        System.out.println("Trouvé : " + resultat.getIdPays() + " - " + resultat.getNomPays() + " - " + resultat.getContinent());
+                    } else {
+                        System.out.println("Aucun pays trouvé avec ce nom.");
+                    }
+                    break;
+
+                case 5: // Liste
+                    List<Pays> listePays = paysDAO.afficherTous();
+                    System.out.println("--- Liste des pays ---");
+                    for (Pays p : listePays) {
+                        System.out.println(p.getIdPays() + " - " + p.getNomPays() + " - " + p.getContinent());
                     }
                     break;
 
